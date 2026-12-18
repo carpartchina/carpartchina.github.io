@@ -78,6 +78,18 @@
           <h2 id="products-heading">Product catalog</h2>
           <p>Browse parts by vehicle model and original part number.</p>
         </div>
+        <div class="catalog-filters" hidden>
+          <label>Vehicle brand
+            <select id="product-brand-filter" disabled>
+              <option value="">All brands</option>
+            </select>
+          </label>
+          <label>Vehicle model
+            <select id="product-model-filter" disabled>
+              <option value="">All models</option>
+            </select>
+          </label>
+        </div>
         <div class="catalog-empty" data-catalog-empty>
           <p data-catalog-status data-error="The catalog is temporarily unavailable.">Products will appear here as they are added.</p>
           <a href="#contact">Ask us about a part <span aria-hidden="true">↗</span></a>

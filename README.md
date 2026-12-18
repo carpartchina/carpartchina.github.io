@@ -17,10 +17,13 @@ GitHub Pages 从 `main` 分支的根目录发布。将修改提交到 `main` 后
 2. 在根目录的 `products.json` 中添加产品。下面是字段格式，发布前填入实际产品资料。可省略 `oe`、`image` 和双语 `description`。
 3. 将新产品放在列表开头。部署完成后，英俄页面会从同一份目录读取商品，按列表顺序展示。
 
+品牌筛选读取 `brand`，车型筛选读取 `models`。适配多个车型时，在数组里逐项填写并保持同一车型的拼写一致。`fitment` 可继续填写具体年份和版本。缺少 `models` 的旧商品仍可按品牌浏览。
+
 ```json
 [
   {
     "brand": "Changan",
+    "models": ["CS75 Plus", "UNI-K"],
     "oe": "实际原厂件号",
     "image": "/assets/products/your-photo.jpg",
     "en": {

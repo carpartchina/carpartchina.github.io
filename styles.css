@@ -65,6 +65,32 @@ h3 { font-size: 1.3rem; }
 .parts p { margin-top: .4rem; }
 
 .catalog { border-top: 1px solid var(--line); }
+.catalog-filters:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+  margin-bottom: 1rem;
+}
+.catalog-filters label {
+  display: grid;
+  gap: .3rem;
+  flex: 1 1 12rem;
+  max-width: 20rem;
+  min-width: 0;
+  font-weight: 750;
+}
+.catalog-filters select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .45rem .65rem;
+  border: 1px solid #779761;
+  border-radius: 0;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+.catalog-filters select:disabled { color: var(--muted); border-color: var(--line); }
 .catalog-empty:not([hidden]) {
   display: flex;
   flex-wrap: wrap;

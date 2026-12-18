@@ -2,6 +2,9 @@ const catalog = document.querySelector('#products');
 const language = document.documentElement.lang;
 const template = catalog.querySelector('#product-card');
 const contactEmail = document.querySelector('#contact a[href^="mailto:"]').href;
+const filters = catalog.querySelector('.catalog-filters');
+const brandFilter = filters.querySelector('#product-brand-filter');
+const modelFilter = filters.querySelector('#product-model-filter');
 
 function createCard(product) {
   const copy = product[language];
@@ -33,19 +36,45 @@ function createCard(product) {
   return card;
 }
 
+function populateFilter(select, values) {
+  const options = [...new Set(values)].sort((a, b) => a.localeCompare(b, language, { numeric: true }));
+  select.length = 1;
+  options.forEach(value => select.add(new Option(value, value)));
+  select.value = '';
+  select.disabled = options.length === 0;
+}
+
 async function loadCatalog() {
   const response = await fetch('/products.json', { cache: 'no-cache' });
   if (!response.ok) {
     throw new Error('Catalog request failed: ' + response.status);
   }
   const products = await response.json();
-  const cards = products.map(createCard);
-  if (cards.length) {
-    const list = catalog.querySelector('[data-catalog-list]');
-    list.replaceChildren(...cards);
-    list.hidden = false;
-    catalog.querySelector('[data-catalog-empty]').hidden = true;
+  const list = catalog.querySelector('[data-catalog-list]');
+  const empty = catalog.querySelector('[data-catalog-empty]');
+
+  function productsForBrand() {
+    return products.filter(product => !brandFilter.value || product.brand === brandFilter.value);
   }
+
+  function renderProducts() {
+    const model = modelFilter.value;
+    const matches = productsForBrand().filter(product => !model || product.models?.includes(model));
+    list.replaceChildren(...matches.map(createCard));
+    list.hidden = matches.length === 0;
+    empty.hidden = matches.length > 0;
+  }
+
+  function updateModelFilter() {
+    populateFilter(modelFilter, productsForBrand().flatMap(product => product.models ?? []));
+    renderProducts();
+  }
+
+  populateFilter(brandFilter, products.map(product => product.brand));
+  updateModelFilter();
+  filters.hidden = false;
+  brandFilter.addEventListener('change', updateModelFilter);
+  modelFilter.addEventListener('change', renderProducts);
 }
 
 loadCatalog().catch(() => {

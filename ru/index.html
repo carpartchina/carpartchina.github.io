@@ -78,6 +78,18 @@
           <h2 id="products-heading">Каталог запчастей</h2>
           <p>Запчасти с указанием моделей автомобилей и оригинальных номеров.</p>
         </div>
+        <div class="catalog-filters" hidden>
+          <label>Марка автомобиля
+            <select id="product-brand-filter" disabled>
+              <option value="">Все марки</option>
+            </select>
+          </label>
+          <label>Модель автомобиля
+            <select id="product-model-filter" disabled>
+              <option value="">Все модели</option>
+            </select>
+          </label>
+        </div>
         <div class="catalog-empty" data-catalog-empty>
           <p data-catalog-status data-error="Каталог временно недоступен.">Здесь будут публиковаться новые позиции.</p>
           <a href="#contact">Уточнить наличие детали <span aria-hidden="true">↗</span></a>
