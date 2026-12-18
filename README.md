@@ -4,13 +4,35 @@
 
 ## 发布到 `carpartchina.github.io`
 
-1. 注册或登录 GitHub，用户名设置为 `carpartchina`。
-2. 新建公开仓库，仓库名必须是 `carpartchina.github.io`。
-3. 将 `index.html`、`styles.css`、`ru/` 和 `assets/` 上传到仓库根目录。
-4. 打开仓库的 Settings → Pages，将发布来源设为 `Deploy from a branch`，选择 `main` 分支和 `/ (root)` 目录。
-5. 等待 GitHub Pages 完成构建后访问 `https://carpartchina.github.io`。
+GitHub Pages 从 `main` 分支的根目录发布。将修改提交到 `main` 后，等待部署完成再刷新网站。
 
 ## 更新网站
 
 - 在 `index.html` 和 `ru/index.html` 中同步更新英语和俄语内容。
 - 联系二维码保存在 `assets/`。
+
+## 上新产品
+
+1. 将产品实拍图上传到 `assets/products/`，在 `image` 中填写以 `/assets/products/` 开头的路径。
+2. 在根目录的 `products.json` 中添加产品。下面是字段格式，发布前填入实际产品资料。可省略 `oe`、`image` 和双语 `description`。
+3. 将新产品放在列表开头。部署完成后，英俄页面会从同一份目录读取商品，按列表顺序展示。
+
+```json
+[
+  {
+    "brand": "Changan",
+    "oe": "实际原厂件号",
+    "image": "/assets/products/your-photo.jpg",
+    "en": {
+      "name": "Product name",
+      "fitment": "Supported models and model years",
+      "description": "Product description"
+    },
+    "ru": {
+      "name": "Название детали",
+      "fitment": "Подходящие модели и годы выпуска",
+      "description": "Описание детали"
+    }
+  }
+]
+```

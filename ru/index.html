@@ -11,6 +11,7 @@
   <link rel="alternate" hreflang="ru" href="https://carpartchina.github.io/ru/">
   <link rel="alternate" hreflang="x-default" href="https://carpartchina.github.io/">
   <link rel="stylesheet" href="/styles.css">
+  <script src="/products.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Перейти к содержанию</a>
@@ -19,6 +20,7 @@
       <a class="brand" href="/ru/"><span class="brand-mark" aria-hidden="true">CP</span> CARPART CHINA</a>
       <nav class="site-nav" aria-label="Разделы сайта">
         <a href="#vehicles">Марки и модели</a>
+        <a href="#products">Каталог</a>
         <a href="#fitment">Подбор запчастей</a>
         <a href="#contact">Контакты</a>
       </nav>
@@ -67,6 +69,34 @@
         </article>
       </div>
       <aside class="parts"><h3>Какие запчасти можно запросить</h3><p>Детали двигателя и расходники для ТО, компоненты тормозной системы, подвески и рулевого управления. Чтобы уточнить возможность поставки других деталей, пришлите название или фото маркировки.</p></aside>
+    </section>
+    <section class="catalog section" id="products" aria-labelledby="products-heading">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="products-heading">Каталог запчастей</h2>
+          <p>Запчасти с указанием моделей автомобилей и оригинальных номеров.</p>
+        </div>
+        <div class="catalog-empty" data-catalog-empty>
+          <p data-catalog-status data-error="Каталог временно недоступен.">Здесь будут публиковаться новые позиции.</p>
+          <a href="#contact">Уточнить наличие детали <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="product-grid" data-catalog-list hidden></div>
+        <template id="product-card">
+          <article class="product-card">
+            <img class="product-photo" loading="lazy" alt="">
+            <div class="product-details">
+              <p class="product-brand"></p>
+              <h3></h3>
+              <dl>
+                <div><dt>Совместимость</dt><dd class="product-fitment"></dd></div>
+                <div><dt>Номер OE</dt><dd class="product-number"></dd></div>
+              </dl>
+              <p class="product-description"></p>
+              <a class="product-inquiry">Спросить о детали по почте <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </template>
+      </div>
     </section>
     <section class="fitment section" id="fitment">
       <div class="container">

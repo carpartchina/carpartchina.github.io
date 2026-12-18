@@ -11,6 +11,7 @@
   <link rel="alternate" hreflang="ru" href="https://carpartchina.github.io/ru/">
   <link rel="alternate" hreflang="x-default" href="https://carpartchina.github.io/">
   <link rel="stylesheet" href="/styles.css">
+  <script src="/products.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -19,6 +20,7 @@
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">CP</span> CARPART CHINA</a>
       <nav class="site-nav" aria-label="Site sections">
         <a href="#vehicles">Vehicle coverage</a>
+        <a href="#products">Products</a>
         <a href="#fitment">Parts matching</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -67,6 +69,34 @@
         </article>
       </div>
       <aside class="parts"><h3>Parts we can help source</h3><p>Engine and maintenance parts, brake components, and suspension and steering parts. For other components, send the part name or a photo of its label.</p></aside>
+    </section>
+    <section class="catalog section" id="products" aria-labelledby="products-heading">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="products-heading">Product catalog</h2>
+          <p>Browse parts by vehicle model and original part number.</p>
+        </div>
+        <div class="catalog-empty" data-catalog-empty>
+          <p data-catalog-status data-error="The catalog is temporarily unavailable.">Products will appear here as they are added.</p>
+          <a href="#contact">Ask us about a part <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="product-grid" data-catalog-list hidden></div>
+        <template id="product-card">
+          <article class="product-card">
+            <img class="product-photo" loading="lazy" alt="">
+            <div class="product-details">
+              <p class="product-brand"></p>
+              <h3></h3>
+              <dl>
+                <div><dt>Vehicle fitment</dt><dd class="product-fitment"></dd></div>
+                <div><dt>OE number</dt><dd class="product-number"></dd></div>
+              </dl>
+              <p class="product-description"></p>
+              <a class="product-inquiry">Email us about this part <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </template>
+      </div>
     </section>
     <section class="fitment section" id="fitment">
       <div class="container">
