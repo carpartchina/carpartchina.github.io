@@ -25,6 +25,27 @@ h3 { font-size: 1.3rem; }
 .skip:focus { transform: none; z-index: 2; }
 
 .site-header { background: var(--paper); border-bottom: 1px solid var(--line); }
+.store-topbar { background: #0c1716; color: #d5e0db; border-bottom: 1px solid #26403b; font-size: .86rem; padding: .5rem 0; }
+.store-topbar-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; }
+.store-topbar a { color: var(--accent); font-weight: 800; text-decoration: none; }
+.store-topbar a:hover { text-decoration: underline; }
+.site-nav .nav-store { background: var(--dark); color: var(--accent); padding: .32rem .72rem; font-weight: 800; text-decoration: none !important; }
+.site-nav .nav-store:hover { background: #234238; color: #fff; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
+.hero-actions .button { margin-top: 0; }
+.button-secondary { background: transparent; color: #fff; border: 1px solid rgba(221, 240, 152, .55); }
+.button-secondary:hover { background: rgba(221, 240, 152, .14); color: var(--accent); }
+.store-spotlight { margin-bottom: 1.4rem; padding: clamp(1.2rem, 3vw, 1.85rem); background: var(--dark); color: #eef3ef; border-left: 5px solid var(--accent); display: grid; gap: 1rem; }
+.store-spotlight-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; }
+.store-spotlight h3 { color: var(--accent); font-size: clamp(1.2rem, 2.3vw, 1.55rem); }
+.store-spotlight p { color: #cad7d1; max-width: 46rem; }
+.store-brand-links { display: flex; flex-wrap: wrap; gap: .45rem; }
+.store-brand-links a { padding: .35rem .7rem; border: 1px solid rgba(221, 240, 152, .35); background: rgba(255,255,255,.05); color: #eef3ef; text-decoration: none; font-size: .84rem; font-weight: 700; }
+.store-brand-links a:hover { background: var(--accent); color: var(--dark); border-color: var(--accent); }
+.store-cta-row { display: flex; flex-wrap: wrap; gap: .75rem; }
+.store-cta-row .button { margin-top: 0; padding: .62rem .95rem; font-size: .92rem; }
+.contact-links-list { display: grid; gap: .4rem; margin-top: .65rem; }
+.contact-links-list a { font-weight: 700; }
 .header-inner { min-height: 4.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
 .brand { display: inline-flex; align-items: center; gap: .65rem; font-size: .9rem; font-weight: 800; letter-spacing: .08em; text-decoration: none; }
 .brand-mark { background: var(--dark); color: var(--accent); padding: .45rem .5rem; line-height: 1; }
