@@ -50,7 +50,7 @@ h3 { font-size: 1.3rem; }
 .section { padding-block: clamp(2.8rem, 6vw, 5rem); }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1.7rem; }
 .section-heading p { color: var(--muted); max-width: 30rem; }
-.coverage-grid { display: grid; grid-template-columns: 1.65fr 1fr 1fr; gap: .9rem; }
+.coverage-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
 .vehicle-card, .contact-card { background: white; border: 1px solid var(--line); padding: clamp(1rem, 2.3vw, 1.6rem); }
 .vehicle-card { border-top: 4px solid #779761; }
 .vehicle-featured { border-top-color: #365f49; }
@@ -139,6 +139,10 @@ h3 { font-size: 1.3rem; }
 .site-footer { background: var(--dark); color: #d0dbd6; padding: 1.25rem 0; }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; font-size: .9rem; }
 .footer-inner b { color: var(--accent); letter-spacing: .08em; }
+
+@media (max-width: 64rem) {
+  .coverage-grid, .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 @media (max-width: 48rem) {
   .header-inner { flex-wrap: wrap; padding-block: .75rem; gap: .7rem 1rem; }
